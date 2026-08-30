@@ -1,0 +1,48 @@
+
+Load Each Document -> Split into chunks -> Vector DB and Storage -> Hybrid Retrieval -> Rereank -> LLM -> answer User query 
+
+-> Load EACH Documents
+    - Saving Each Pdf in Document type 
+
+-> Extraction
+    - since each page in document has different structure like text, tables, image we cant extract text alone and embed. so using Docling which uses OCR
+      and give proper text needed for chunking which give us much more defined Data but the drawback back is it so slow unless we run on Good GPU So as of now 
+      im Just extracting Data as Markdown and Tables in cell format using Unstructured package (using Unstructured package is little slow commpared to Pymupdf,
+      But it handles many doc formats and prebuilt easier extraction methods compared to Pymupdf where we need to handle everything Manually(But faster))
+    - 
+
+-> Chunking
+    - Used RecursiveCharacterTextSplitter to chunk the Documents
+    - chunking overlap is 10% - 15% of chunk size 
+
+-> Embedding Model
+    -> Using the Fastest OpenSource Embedding Model "all-MiniLM-L6-v2" (Not the Best But Works on allmost anything)
+        -> Alternatively in Production Use of Qwen3 Embeddings for great Quality and BGM b3 for Multillingual Support
+
+Hybrid Retrieval
+    -> Combined Semantic search and Keyword Search too get better Results 
+    -> using BM25 and Vector search with equal thresshold can be tuned based on type of doc that need biased search
+
+Reranking
+    -> Reranking the retrieved content with Cohere 'rerank-4.0-pro' to get rank the retrieved search
+    -> filtered top-k chunks passed forward, dropping the rest to keep context window lean
+
+-> Generation
+    -> Feeding Query + Assembled Context into LLM with a strict prompt: answer only from context, cite Sources
+     -> Using a system prompt that forces the LLM to not answer instead of hallucinating when context is insufficient
+
+-> Observability
+    -> Added LangSmith for tracing each request through retrieval + reranking + generation
+
+
+
+SCOPE of Imporvement
+-> file upload can be handled different like allowing any type of file
+-> as of now the RAG only supports text what if a user uploads documents that contains Images and more Complex structure 
+    for example Research Paper, Implementing Docling for reading complex docs would be next stage in this app 
+-> Better Chunking as of now only few metadata are preserved But making it preserve like section and heading of a page makes it more reliable
+    adding chunk ID for Every Chunks so it can be used for identifying duplicates
+-> API Fallback Incase API fails Need a Fallback option of Using Local Models should be Implmented
+-> Souces are displayed even When LLM cant answer a question that should be fixed
+-> Finding Errors in this is gonna be Messy need to do better Error Handling 
+-> Evaluation and Retrieval Benchmarking which search performs better Bm25, Vector search and Hybrid Retrieval

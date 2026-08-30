@@ -1,0 +1,11 @@
+AUG 26 
+ -> created a FAST API endpoint that lets user upload PDF/ TExt Document 
+ -> The Uploaded PDf/ text Document is saved Locally as of now (Can be Upgraded when Using when Multiple Document using Database)
+ -> file Name for the uploaded document has Unique Id using uuid
+ -> error handling for incase user uploads wrong File Types
+ -> can upload Multiple Files (took somem time since swagger UI broken found the fix in github - https://github.com/fastapi/fastapi/discussions/14975#discussioncomment-15903138)
+
+
+AUG 27
+ -> Loaded Documents From Lcoal Storage using Langchain document loaders
+ -> 
