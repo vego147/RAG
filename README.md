@@ -134,19 +134,6 @@ COHERE_API_KEY=your_cohere_api_key
 GROQ_API_KEY=your_groq_api_key
 ```
 
-
-Never commit your `.env` file or API keys to GitHub.
-
-Example `.gitignore`:
-
-```gitignore
-.env
-.venv/
-storage/uploads/
-storage/chroma/
-__pycache__/
-```
-
 ## Running the Application
 
 ```bash
